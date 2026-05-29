@@ -1,0 +1,38 @@
+<header>
+  <app-top-bar 
+  (badgeSelect)="onBadgeSelect($event)"
+  (sortChange)="onSortChange($event)">
+  </app-top-bar>
+</header>
+
+<main class="
+  grid
+  grid-cols-[260px_minmax(0,1fr)]
+
+  h-[calc(100vh-52px)]
+">
+  <app-side-bar
+  (filterChange)="onSidebarFilter($event)">
+</app-side-bar>
+  <div class="
+  pt-[3%]
+  grid
+  grid-rows-[320px_auto]
+  gap-8
+
+  min-w-0
+  h-full
+
+  overflow-y-auto
+  overflow-x-hidden
+
+  [&::-webkit-scrollbar]:w-0
+  ">
+    <app-hero></app-hero>
+    <app-products
+  [sidebarFilter]="sidebarFilter"
+  [badgeFilter]="badgeFilter"
+  [sortBy]="sortBy">
+</app-products>
+  </div>
+</main>

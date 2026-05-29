@@ -1,0 +1,73 @@
+<section class="
+  grid
+  gap-2
+  bg-white/5
+  p-2
+">
+
+  <!-- PRIMEIRA LINHA -->
+  <div class="
+    grid
+    grid-cols-1
+    md:grid-cols-[1.4fr_1fr_1fr]
+    md:auto-rows-[420px]
+    gap-2
+  ">
+
+    <!-- FEATURED -->
+    @if (featuredCard) {
+
+    <app-card 
+    [product]="featuredCard" 
+    [featured]="true"
+    (cardClick)="openModal($event)"
+    >
+    </app-card>
+
+    }
+
+    <!-- TOP CARDS -->
+    @for (card of topCards; track card.id) {
+
+    <app-card 
+    [product]="card" 
+    (cardClick)="openModal($event)"
+    >
+    </app-card>
+
+    }
+
+  </div>
+
+  <!-- RESTANTE -->
+  <div class="
+    grid
+    grid-cols-1
+    md:grid-cols-3
+    md:auto-rows-[420px]
+    gap-2
+  ">
+
+    @for (card of remainingCards; track card.id) {
+
+    <app-card 
+    [product]="card"
+    (cardClick)="openModal($event)"
+    >
+    </app-card>
+
+    }
+
+  </div>
+
+</section>
+
+<!-- MODAL -->
+@if (selectedCard) {
+
+  <app-product-modal
+    [product]="selectedCard"
+    (close)="closeModal()">
+  </app-product-modal>
+
+}

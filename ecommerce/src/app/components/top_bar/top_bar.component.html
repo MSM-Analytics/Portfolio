@@ -1,0 +1,220 @@
+<nav class="
+  flex
+  items-center
+  justify-between
+
+  px-10
+  py-3
+  h-auto
+
+  border-b
+  border-white/10
+
+  bg-black
+
+  sticky
+  top-0
+  z-100
+">
+
+  <!-- LINKS -->
+  <div class="
+    flex
+    gap-8
+  ">
+    <a (click)="selectBadge('Novidades')" class="
+      text-[11px]
+      tracking-[0.18em]
+      uppercase
+      text-neutral-500
+      no-underline
+      transition-colors
+      duration-200
+      hover:text-white
+      border
+      py-2
+      px-4
+      cursor-pointer
+      " [class.border-orange-500]="activeBadge === 'Novidades'" [class.bg-orange-500/10]="activeBadge === 'Novidades'"
+      [class.text-orange-500]="activeBadge === 'Novidades'" [class.border-transparent]="activeBadge !== 'Novidades'">
+      Novidades
+    </a>
+
+    <a (click)="selectBadge('Coleções')" class="
+      text-[11px]
+      tracking-[0.18em]
+      uppercase
+      text-neutral-500
+      no-underline
+      transition-colors
+      duration-200
+      hover:text-white
+      border
+      py-2
+      px-4
+      cursor-pointer
+      " [class.border-orange-500]="activeBadge === 'Coleções'" [class.bg-orange-500/10]="activeBadge === 'Coleções'"
+      [class.text-orange-500]="activeBadge === 'Coleções'" [class.border-transparent]="activeBadge !== 'Coleções'">
+      Coleções
+    </a>
+
+    <a (click)="selectBadge('Outlet')" class="
+      text-[11px]
+      tracking-[0.18em]
+      uppercase
+      text-neutral-500
+      no-underline
+      transition-colors
+      duration-200
+      hover:text-white
+      border
+      py-2
+      px-4
+      cursor-pointer
+      " [class.border-orange-500]="activeBadge === 'Outlet'" [class.bg-orange-500/10]="activeBadge === 'Outlet'"
+      [class.text-orange-500]="activeBadge === 'Outlet'" [class.border-transparent]="activeBadge !== 'Outlet'">
+      Outlet
+    </a>
+
+    <a (click)="selectBadge('Sale')" class="
+      text-[11px]
+      tracking-[0.18em]
+      uppercase
+      text-neutral-500
+      no-underline
+      transition-colors
+      duration-200
+      hover:text-white
+      border
+      py-2
+      px-4
+      cursor-pointer
+      " [class.border-orange-500]="activeBadge === 'Sale'" [class.bg-orange-500/10]="activeBadge === 'Sale'"
+      [class.text-orange-500]="activeBadge === 'Sale'" [class.border-transparent]="activeBadge !== 'Sale'">
+      Sale
+    </a>
+  </div>
+
+  <!--Order By-->
+  <div class="
+    flex
+    items-center
+    gap-2
+
+    text-[10px]
+    tracking-[0.15em]
+    uppercase
+
+    text-neutral-500
+    ">
+
+    <span>Ordenar</span>
+
+    <select class="
+      bg-transparent
+
+      border
+      border-white/10
+
+      text-white
+
+      text-[9px]
+      tracking-[0.15em]
+
+      px-[0.6rem]
+      py-[0.3rem]
+
+      cursor-pointer
+
+      outline-none" (change)="onSort($event)">
+
+      <option value="" class="bg-neutral-900">
+        Ordenar
+      </option>
+
+      <option value="lowest" class="bg-neutral-900">
+        Menor preço
+      </option>
+
+      <option value="highest" class="bg-neutral-900">
+        Maior preço
+      </option>
+
+    </select>
+
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="
+    flex
+    items-center
+    gap-6
+  ">
+
+    <button class="
+      bg-transparent
+      border-0
+
+      text-neutral-500
+      text-[11px]
+      tracking-[0.15em]
+      uppercase
+
+      cursor-pointer
+
+      transition-colors
+      duration-200
+
+      hover:text-white
+    ">
+      Busca
+    </button>
+
+    <button class="
+      bg-transparent
+      border-0
+
+      text-neutral-500
+      text-[11px]
+      tracking-[0.15em]
+      uppercase
+
+      cursor-pointer
+
+      transition-colors
+      duration-200
+
+      hover:text-white
+    ">
+      Conta
+    </button>
+
+    <button class="
+      px-5
+      py-2
+
+      border
+      border-white/20
+
+      rounded-none
+
+      text-white
+      text-[11px]
+      tracking-[0.15em]
+      uppercase
+
+      bg-transparent
+
+      transition-all
+      duration-200
+
+      hover:bg-white
+      hover:text-black
+      hover:border-white
+    ">
+      Sacola (0)
+    </button>
+
+  </div>
+
+</nav>

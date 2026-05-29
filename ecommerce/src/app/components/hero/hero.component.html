@@ -1,0 +1,52 @@
+<swiper-container #swiper init="false" slides-per-view="1" speed="900" class="block w-full px-[3%] mb-10 overflow-hidden">
+  <swiper-slide *ngFor="let hero of heroes" class="h-full">
+    <div class="hero group w-full h-full relative overflow-hidden flex items-end cursor-pointer">
+
+      <!-- IMAGE -->
+      <div
+        class="hero-bg absolute inset-0 w-full h-full overflow-hidden transition-transform duration-[600ms] ease-in-out group-hover:scale-[1.02]">
+        <img [src]="hero.image" alt="" class="absolute inset-0 w-full h-full object-cover">
+      </div>
+
+      <!-- OVERLAY -->
+      <div class="absolute inset-0 bg-black/20"></div>
+
+      <!-- LABEL -->
+      <span
+        class="absolute top-8 left-10 text-[9px] tracking-[0.3em] uppercase text-neutral-200 p-2 bg-gradient-to-r from-white/5 to-white/30 backdrop-blur-md z-10">
+        {{ hero.label }}
+      </span>
+
+      <!-- TITLE -->
+      <h2 class="
+        uppercase
+
+        absolute
+        bottom-8
+        left-10
+
+        font-[var(--font-display)]
+
+        text-[clamp(3rem,6vw,5rem)]
+        tracking-[0.08em]
+        leading-[0.9]
+
+        text-neutral-100
+
+        drop-shadow-[-5px_5px_4px_rgba(0,0,0,9)]
+
+        z-10
+        whitespace-pre-line
+      ">
+        {{ hero.title }}
+      </h2>
+
+      <!-- BUTTON -->
+      <button
+        class="absolute bottom-2 right-10 py-[0.7rem] px-[1.8rem] bg-white text-neutral-900 text-[10px] tracking-[0.2em] uppercase font-medium transition-all duration-200 hover:bg-neutral-900 hover:text-white z-10">
+        Ver coleção
+      </button>
+
+    </div>
+  </swiper-slide>
+</swiper-container>
