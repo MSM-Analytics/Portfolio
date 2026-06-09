@@ -1,6 +1,7 @@
 export interface CardProps {
 
   id: number;
+  brand: string;
   section: string;
   category: string;
   subcategory: string;
@@ -17,6 +18,7 @@ export interface CardProps {
 export class Card {
   
   id: number;
+  brand: string;
   section: string;
   category: string;
   subcategory: string;
@@ -32,6 +34,7 @@ export class Card {
   constructor(props: CardProps) {
 
     this.id = props.id;
+    this.brand = props.brand;
     this.section = props.section;
     this.category = props.category;
     this.subcategory = props.subcategory;
