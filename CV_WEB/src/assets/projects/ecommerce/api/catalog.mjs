@@ -4,15 +4,39 @@ export default async function handler(req, res) {
 
   try {
 
+
     const response = await fetch(
-      'https://api.github.com/repos/MSM-Analytics/ecommerce_images/git/trees/mai?recursive=1'
+      'https://api.github.com/repos/MSM-Analytics/ecommerce_images/git/trees/mai?recursive=1',
+      {
+        headers: {
+          Accept: 'application/vnd.github+json',
+          'User-Agent': 'ecommerce-api'
+        }
+      }
     );
 
-    const text =
-      await response.text();
+    const text = await response.text();
 
-    const data =
-      JSON.parse(text);
+    let data;
+
+    try {
+      data = JSON.parse(text);
+    } catch {
+      throw new Error(`Resposta inválida do GitHub: ${text.slice(0, 500)}`);
+    }
+
+    if (!response.ok) {
+      throw new Error(
+        `GitHub HTTP ${response.status}: ${JSON.stringify(data)}`
+      );
+    }
+
+    if (!Array.isArray(data.tree)) {
+      throw new Error(
+        `Resposta do GitHub sem árvore de arquivos: ${JSON.stringify(data)}`
+      );
+    }
+
 
     const blobs = data.tree
       .filter(
