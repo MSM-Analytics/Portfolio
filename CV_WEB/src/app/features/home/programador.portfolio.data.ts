@@ -6,10 +6,10 @@ export const PORTFOLIO_DATA_JS: DataPortfolioItem[] = [
     title: 'E-commerce Angular',
     description: 'Aplicação de comércio eletrônico desenvolvida com Angular, com catálogo de produtos, filtros, favoritos e carrinho de compras.',
     projectPath: 'ecommerce',
-    thumbnail: 'assets/images/ecommerce.png',
+    thumbnail: 'assets/images/site-ecommerce.png',
     tags: ['Angular', 'TypeScript', 'Tailwind CSS', 'E-commerce', 'API']
   },
-  
+
   {
     id: 'automotivo',
     title: 'Site Automotivo',
