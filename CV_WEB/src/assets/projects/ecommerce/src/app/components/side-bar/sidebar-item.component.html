@@ -1,0 +1,53 @@
+<div class="px-8">
+
+  <!-- ITEM -->
+  <button (click)="toggle()" class="
+      flex
+      items-center
+      justify-between
+      w-full
+      py-3
+      text-left
+      border-b
+      border-white/5
+      hover:text-orange-500
+      transition-colors
+    "
+    
+      [class.text-white]="isOpen"
+      [class.text-neutral-500]="!isOpen"
+    >
+
+    {{ item.label }}
+
+    @if (item.children) {
+
+    <span class="transition-transform duration-300" [class.rotate-90]="isOpen">
+      ›
+    </span>
+
+    }
+
+  </button>
+
+  <!-- CHILDREN -->
+  @if (isOpen && item.children) {
+
+  <div class="
+    grid
+    auto-rows-max
+    pl-4
+  ">
+
+    @for (child of item.children; track child) {
+
+    <app-sidebar-item [item]="child">
+    </app-sidebar-item>
+
+    }
+
+  </div>
+
+  }
+
+</div>

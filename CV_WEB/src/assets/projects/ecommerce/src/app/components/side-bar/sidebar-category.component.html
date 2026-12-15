@@ -1,0 +1,89 @@
+<div class="px-8">
+
+  <button
+    (click)="onToggle()"
+    class="
+      grid
+      grid-cols-[1fr_auto]
+      items-center
+
+      w-full
+      py-2
+
+      text-left
+
+      text-[10px]
+      tracking-[0.2em]
+      uppercase
+
+      text-neutral-500
+
+      border-b
+      border-white/3
+
+      transition-colors
+      duration-200
+
+      hover:text-orange-500
+    "
+    [class.text-white]="isOpen"
+    [class.text-neutral-500]="!isOpen">
+
+    {{ section.label }}
+
+    <span
+      class="
+        text-[0.6rem]
+        transition-transform
+        duration-300
+      "
+      [class.rotate-90]="isOpen">
+      ›
+    </span>
+
+  </button>
+
+  @if (isOpen) {
+
+    <div
+      class="
+        grid
+        auto-rows-max
+
+        gap-2
+
+        pl-4
+        py-4
+      "
+    >
+
+      @for (
+        subcategory of section.subcategories;
+        track subcategory.value
+      ) {
+
+        <button
+          class="
+            text-left
+            text-[11px]
+            tracking-[0.08em]
+            text-neutral-600
+            transition-colors
+            duration-150
+            hover:text-orange-500
+            active:text-white
+          "
+          (click)="selectSubcategory(subcategory.value)"
+        >
+
+          {{ subcategory.label }}
+
+        </button>
+
+      }
+
+    </div>
+
+  }
+
+</div>

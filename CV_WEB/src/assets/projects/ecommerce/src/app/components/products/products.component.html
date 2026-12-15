@@ -1,0 +1,33 @@
+<section class="
+  grid
+  grid-cols-1
+  md:grid-cols-3
+  auto-rows-[320px]
+  gap-2
+  bg-white/5
+  p-2
+">
+
+  @for (card of filteredCards; track $index) {
+
+    <app-card
+      [product]="card"
+      [featured]="false"
+      (cardClick)="openModal($event)">
+    </app-card>
+
+  }
+
+</section>
+
+
+<!-- MODAL -->
+@if (selectedCard) {
+
+  <app-product-modal
+    [product]="selectedCard"
+    (close)="closeModal()"
+    [variants]="getVariants()">
+  </app-product-modal>
+
+}

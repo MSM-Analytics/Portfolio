@@ -1,0 +1,104 @@
+<aside class="
+  grid
+  auto-rows-max
+
+  border-r
+  border-white/10
+
+  sticky
+  top-13
+
+  h-[calc(100vh-52px)]
+
+  overflow-y-auto
+
+  [&::-webkit-scrollbar]:w-0
+">
+
+  @for (gender of sections; track gender.label; let first = $first) {
+
+  <app-sidebar-section [gender]="gender" [first]="first" [isOpen]="openSection === gender.label"
+    (toggleSection)="toggleSection($event)" (genderSelect)="onGenderSelect($event)"
+    (sectionSelect)="onSectionSelect($event)" (subcategorySelect)="onSubcategorySelect($event)">
+  </app-sidebar-section>
+
+  }
+
+  <div class="
+  mt-8
+  mx-8
+  pt-6
+
+  border-t
+  border-white/5
+">
+
+    <p class="
+    mb-3
+
+    text-[9px]
+    tracking-[0.2em]
+    uppercase
+
+    text-neutral-700
+  ">
+      Filtrar por preço
+    </p>
+
+    <input type="range" min="0" [max]="maxCatalogPrice" [value]="maxPrice" (input)="onPriceChange($event)" class="
+      w-full
+      accent-[var(--white)]
+    ">
+
+    <div class="
+    flex
+    items-center
+    justify-between
+
+    mt-3
+  ">
+
+      <div class="
+      flex
+      items-center
+      gap-1
+    ">
+
+        <span class="
+        text-[9px]
+        text-neutral-600
+      ">
+          R$
+        </span>
+
+        <input type="number" min="0" [max]="maxCatalogPrice" [value]="maxPrice" (input)="onManualPriceChange($event)" class="
+          w-20
+
+          bg-transparent
+
+          border
+          border-white/10
+
+          px-2
+          py-1
+
+          text-[10px]
+          text-white
+          text-right
+
+          outline-none
+
+          focus:border-white/30
+
+          [appearance:textfield]
+          [&::-webkit-inner-spin-button]:appearance-none
+          [&::-webkit-outer-spin-button]:appearance-none
+        " />
+
+      </div>
+
+    </div>
+
+  </div>
+
+</aside>

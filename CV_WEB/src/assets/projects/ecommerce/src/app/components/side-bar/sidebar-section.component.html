@@ -1,0 +1,71 @@
+<div>
+
+  <button
+    (click)="onToggle()"
+    class="
+      flex
+      items-center
+      justify-between
+
+      w-full
+
+      px-8
+      py-3
+
+      text-left
+
+      text-[1.3rem]
+      tracking-[0.12em]
+
+      text-white
+
+      border-b
+      border-white/4
+
+      transition-colors
+      duration-200
+
+      hover:text-orange-500
+    "
+  >
+
+    {{ gender.label }}
+
+    <span
+      class="
+        text-[0.7rem]
+        text-neutral-500
+        transition-transform
+        duration-300
+      "
+      [class.rotate-90]="isOpen"
+    >
+      ›
+    </span>
+
+  </button>
+
+  @if (isOpen) {
+
+    @for (
+      section of gender.sections;
+      track section.value
+    ) {
+
+      <app-sidebar-category
+
+        [section]="section"
+
+        [gender]="gender.label"
+
+        (sectionSelect)="onSectionSelect($event)"
+
+        (subcategorySelect)="onSubcategorySelect($event)"
+      >
+      </app-sidebar-category>
+
+    }
+
+  }
+
+</div>

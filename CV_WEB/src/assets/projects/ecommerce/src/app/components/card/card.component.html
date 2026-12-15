@@ -1,0 +1,183 @@
+<article class="
+    group
+    bg-neutral-900
+    overflow-hidden
+    cursor-pointer
+    h-full
+    flex
+    flex-col
+  " (mouseenter)="hovered = true" (mouseleave)="hovered = false" (click)="openCard()">
+
+  <!-- IMAGE -->
+  <div class="
+  relative
+  w-full
+  h-[220px]
+  shrink-0
+  overflow-hidden
+  bg-white
+">
+
+    @if (product) {
+
+    <!-- IMAGEM PRINCIPAL -->
+    <img [src]="product.images[0]" [alt]="product.title" class="
+        absolute
+        inset-0
+
+        w-full
+        h-full
+
+        object-contain
+        p-4
+
+        transition-opacity
+        duration-400
+      " [class.opacity-0]="hovered" />
+
+
+    <!-- SEGUNDA IMAGEM -->
+    @if (product.images.length > 1) {
+
+    <img [src]="product.images[1]" [alt]="product.title" class="
+          absolute
+          inset-0
+
+          w-full
+          h-full
+
+          object-contain
+          p-4
+
+          transition-opacity
+          duration-400
+
+          opacity-0
+        " [class.opacity-100]="hovered" />
+
+    }
+
+    }
+
+
+    <!-- BADGE MARCA -->
+    <span class="
+      absolute
+      top-2.5
+      left-2.5
+      z-10
+
+      bg-white
+      text-black
+
+      text-[9px]
+      font-medium
+      tracking-[0.18em]
+      uppercase
+
+      px-1.5
+      py-0.5
+    ">
+      {{ product.brand }}
+    </span>
+
+
+    <!-- FAVORITO -->
+    <button class="
+      absolute
+      top-2
+      right-2
+      z-10
+
+      w-[30px]
+      h-[30px]
+
+      flex
+      items-center
+      justify-center
+
+      border
+
+      transition-all
+      duration-200
+    " [class.opacity-0]="!isFavorite()" [class.opacity-100]="isFavorite()" [class.bg-red-600]="isFavorite()"
+      [class.border-red-600]="isFavorite()" [class.text-white]="isFavorite()" [class.bg-black/45]="!isFavorite()"
+      [class.border-transparent]="!isFavorite()" (click)="toggleFavorite($event)" [attr.aria-label]="
+      isFavorite()
+        ? 'Remover dos favoritos'
+        : 'Adicionar aos favoritos'
+    ">
+
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="
+        transition-transform
+        duration-200
+      " [class.scale-110]="isFavorite()">
+
+        <path d="
+          M19.5 12.572
+          l-7.5 7.428
+          l-7.5 -7.428
+          a5 5 0 1 1 7.5 -6.566
+          a5 5 0 1 1 7.5 6.572
+        " />
+
+      </svg>
+
+    </button>
+
+  </div>
+
+
+  <!-- BODY -->
+  <div class="
+    px-3
+    pt-2.5
+    pb-3
+
+    flex-1
+    flex
+    flex-col
+    justify-center
+    gap-1
+  ">
+
+    <!-- GENDER / SECTION -->
+    <p class="
+      text-[9px]
+      text-[#666]
+      uppercase
+      tracking-[0.18em]
+      m-0
+    ">
+      {{ product.gender }} · {{ product.section }}
+    </p>
+
+
+    <!-- TITLE -->
+    <h3 class="
+      text-[12px]
+      font-medium
+      text-[#e8e8e8]
+      uppercase
+      tracking-[0.05em]
+      leading-snug
+      m-0
+    ">
+      {{ product.title }}
+    </h3>
+
+
+    <!-- PRICE -->
+    <span class="
+      text-[18px]
+      text-[#e8e8e8]
+      tracking-[0.02em]
+      mt-0.5
+    ">
+      {{ formatPrice(product.price) }}
+    </span>
+
+  </div>
+
+</article>
