@@ -19,7 +19,7 @@ export class CatalogService {
 
 
     return this.http.get<ProductMetadata[]>(
-      'http://localhost:3000/api/catalog'
+      'https://ecommerce-api-8q2d.onrender.com/api/catalog'
     );
 
   }
