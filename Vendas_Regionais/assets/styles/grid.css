@@ -1,0 +1,203 @@
+
+/* ============================================================
+   GRID - VENDAS REGIONAIS
+   Design: Minimalista / Apple-inspired
+   Versão: 2.1
+   ============================================================ */
+
+
+/* ============================================================
+   1. CONFIGURAÇÕES GERAIS
+   ============================================================ */
+
+:root {
+    --grid-gap: clamp(0.45rem, 0.75vw, 0.85rem);
+    --grid-gap-small: clamp(0.35rem, 0.50vw, 0.60rem);
+}
+
+
+/* ============================================================
+   2. FILTROS
+   ============================================================ */
+
+.st-key-layout_grid_filtros {
+    display: grid !important;
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    gap: var(--grid-gap-small) !important;
+    width: 100% !important;
+    min-width: 0;
+    align-items: end;
+}
+
+.st-key-layout_grid_filtros > [data-testid="stLayoutWrapper"] {
+    grid-column: span 2;
+    min-width: 0 !important;
+    width: 100% !important;
+}
+
+.st-key-layout_grid_filtros > [data-testid="stLayoutWrapper"]:first-child {
+    grid-column: span 4;
+}
+
+.st-key-layout_grid_filtros [data-testid="stVerticalBlock"] {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   3. INDICADORES
+   ============================================================ */
+
+.st-key-layout_grid_teste_indicadores {
+    display: grid !important;
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    gap: var(--grid-gap) !important;
+    width: 100% !important;
+    min-width: 0;
+    align-items: stretch;
+}
+
+.st-key-layout_grid_teste_indicadores > [data-testid="stLayoutWrapper"] {
+    grid-column: span 3;
+    min-width: 0 !important;
+    width: 100% !important;
+}
+
+.st-key-layout_grid_teste_indicadores [data-testid="stVerticalBlock"] {
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   4. GRÁFICOS
+   ============================================================ */
+
+.st-key-layout_grid_graficos_gerais {
+    display: grid !important;
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    gap: var(--grid-gap) !important;
+    width: 100% !important;
+    min-width: 0;
+    align-items: start;
+}
+
+.st-key-layout_grid_graficos_gerais > [data-testid="stLayoutWrapper"] {
+    grid-column: span 4;
+    min-width: 0 !important;
+    width: 100% !important;
+}
+
+.st-key-layout_grid_graficos_gerais [data-testid="stVerticalBlock"] {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Não impor altura ou overflow aos elementos do Plotly */
+
+.st-key-layout_grid_graficos_gerais [data-testid="stPlotlyChart"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+}
+
+.st-key-layout_grid_graficos_gerais [data-testid="stPlotlyChart"] > div {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+
+/* ============================================================
+   5. COMPACTAÇÃO VERTICAL
+   ============================================================ */
+
+.block-container {
+    padding-top: clamp(0.25rem, 0.45vw, 0.45rem) !important;
+    padding-bottom: 0.35rem !important;
+}
+
+.block-container h1 {
+    margin-top: 0 !important;
+    margin-bottom: 0.15rem !important;
+    line-height: 1.15 !important;
+}
+
+.block-container h2,
+.block-container h3 {
+    margin-top: 0.25rem !important;
+    margin-bottom: 0.20rem !important;
+}
+
+.block-container [data-testid="stCaptionContainer"] {
+    margin-top: 0 !important;
+    margin-bottom: 0.15rem !important;
+}
+
+.stMainBlockContainer > div > [data-testid="stVerticalBlock"] {
+    gap: clamp(0.40rem, 0.65vw, 0.65rem);
+}
+
+
+/* ============================================================
+   6. TABLET
+   641px ATÉ 1024px
+   ============================================================ */
+
+@media screen and (min-width: 641px) and (max-width: 1024px) {
+
+    .st-key-layout_grid_filtros,
+    .st-key-layout_grid_teste_indicadores,
+    .st-key-layout_grid_graficos_gerais {
+        grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+    }
+
+    /* Filtros */
+
+    .st-key-layout_grid_filtros > [data-testid="stLayoutWrapper"]:first-child {
+        grid-column: span 8;
+    }
+
+    .st-key-layout_grid_filtros > [data-testid="stLayoutWrapper"]:not(:first-child) {
+        grid-column: span 4;
+    }
+
+    /* Indicadores */
+
+    .st-key-layout_grid_teste_indicadores > [data-testid="stLayoutWrapper"] {
+        grid-column: span 4;
+    }
+
+    /* Gráficos */
+
+    .st-key-layout_grid_graficos_gerais > [data-testid="stLayoutWrapper"] {
+        grid-column: span 4;
+    }
+}
+
+
+/* ============================================================
+   7. MOBILE
+   ATÉ 640px
+   ============================================================ */
+
+@media screen and (max-width: 640px) {
+
+    .st-key-layout_grid_filtros,
+    .st-key-layout_grid_teste_indicadores,
+    .st-key-layout_grid_graficos_gerais {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+
+    .st-key-layout_grid_filtros > [data-testid="stLayoutWrapper"],
+    .st-key-layout_grid_filtros > [data-testid="stLayoutWrapper"]:first-child,
+    .st-key-layout_grid_teste_indicadores > [data-testid="stLayoutWrapper"],
+    .st-key-layout_grid_graficos_gerais > [data-testid="stLayoutWrapper"] {
+        grid-column: span 4;
+    }
+}

@@ -1,0 +1,162 @@
+
+/* ============================================================
+   DESIGN SYSTEM - VENDAS REGIONAIS
+   Estilo: Minimalista / Apple-inspired
+   Versão: 3.1
+   Light / Dark automático via CSS light-dark()
+   ============================================================ */
+
+
+/* ============================================================
+   1. TIPOGRAFIA
+   ============================================================ */
+
+:root {
+
+    --font-family: "Figtree", "Segoe UI", system-ui,
+                   -apple-system, BlinkMacSystemFont, sans-serif;
+
+    --font-xs: clamp(0.68rem, 0.20vw + 0.64rem, 0.76rem);
+    --font-sm: clamp(0.76rem, 0.25vw + 0.70rem, 0.88rem);
+    --font-md: clamp(0.88rem, 0.30vw + 0.82rem, 1rem);
+    --font-lg: clamp(1rem, 0.40vw + 0.92rem, 1.18rem);
+    --font-xl: clamp(1.15rem, 0.55vw + 1.04rem, 1.45rem);
+    --font-title: clamp(1.45rem, 0.90vw + 1.20rem, 2rem);
+    --font-kpi: clamp(1.45rem, 1vw + 1.20rem, 2.10rem);
+
+
+    /* ========================================================
+       2. CORES DE FUNDO
+       ======================================================== */
+
+    --color-bg: light-dark(#F5F5F7, #151517);
+
+    --color-surface: light-dark(#FFFFFF, #1C1C1E);
+
+    --color-surface-muted: light-dark(#F9F9FB, #242426);
+
+    --color-surface-hover: light-dark(#F0F0F2, #303033);
+
+
+    /* ========================================================
+       3. BORDAS
+       ======================================================== */
+
+    --color-border: light-dark(
+        rgba(29, 29, 31, 0.10),
+        rgba(255, 255, 255, 0.12)
+    );
+
+    --color-border-strong: light-dark(
+        rgba(29, 29, 31, 0.20),
+        rgba(255, 255, 255, 0.22)
+    );
+
+
+    /* ========================================================
+       4. TIPOGRAFIA - CORES
+       ======================================================== */
+
+    --color-text: light-dark(#1D1D1F, #F5F5F7);
+
+    --color-text-muted: light-dark(#86868B, #98989D);
+
+
+    /* ========================================================
+       5. CORES DE DESTAQUE
+       ======================================================== */
+
+    --color-primary: light-dark(#0071E3, #0A84FF);
+
+    --color-primary-strong: light-dark(#0062C4, #409CFF);
+
+    --color-primary-soft: light-dark(#EAF3FE, #193653);
+
+    --color-accent: light-dark(#30A46C, #30D158);
+
+
+    /* ========================================================
+       6. CORES DE STATUS
+       ======================================================== */
+
+    --color-positive: light-dark(#16834A, #30D158);
+
+    --color-negative: light-dark(#D7373F, #FF453A);
+
+    --color-warning: light-dark(#D99500, #FFD60A);
+
+
+    /* ========================================================
+       7. SIDEBAR
+       ======================================================== */
+
+    --color-sidebar: light-dark(#FFFFFF, #1C1C1E);
+
+    --color-sidebar-hover: light-dark(#F5F5F7, #303033);
+
+    --color-sidebar-active: light-dark(#EAF3FE, #193653);
+
+    --color-sidebar-text: light-dark(#1D1D1F, #F5F5F7);
+
+    --color-sidebar-muted: light-dark(#86868B, #98989D);
+
+    --color-sidebar-border: light-dark(
+        rgba(29, 29, 31, 0.10),
+        rgba(255, 255, 255, 0.12)
+    );
+
+
+    /* ========================================================
+       8. FORMAS
+       ======================================================== */
+
+    --radius-sm: 0.45rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.25rem;
+
+
+    /* ========================================================
+       9. SOMBRAS
+       ======================================================== */
+
+    --shadow-card: light-dark(
+        0 2px 8px rgba(0, 0, 0, 0.035),
+        0 2px 8px rgba(0, 0, 0, 0.20)
+    );
+
+    --shadow-hover: light-dark(
+        0 5px 18px rgba(0, 0, 0, 0.055),
+        0 5px 18px rgba(0, 0, 0, 0.35)
+    );
+
+    --shadow-focus: 0 0 0 3px rgba(0, 113, 227, 0.18);
+
+
+    /* ========================================================
+       10. ESPAÇAMENTOS
+       ======================================================== */
+
+    --space-xs: clamp(0.25rem, 0.25vw, 0.40rem);
+    --space-sm: clamp(0.45rem, 0.45vw, 0.70rem);
+    --space-md: clamp(0.70rem, 0.75vw, 1rem);
+    --space-lg: clamp(1rem, 1.20vw, 1.50rem);
+    --space-xl: clamp(1.40rem, 1.80vw, 2.20rem);
+
+    --space-card:
+        clamp(0.70rem, 0.80vw, 1rem)
+        clamp(0.85rem, 1vw, 1.25rem);
+
+
+    /* ========================================================
+       11. GRÁFICOS
+       ======================================================== */
+
+    --chart-primary: var(--color-primary);
+    --chart-secondary: var(--color-accent);
+    --chart-tertiary: light-dark(#8E8E93, #98989D);
+    --chart-quaternary: light-dark(#AF52DE, #BF5AF2);
+    --chart-grid: var(--color-border);
+    --chart-text: var(--color-text-muted);
+
+}

@@ -1,0 +1,408 @@
+
+/* ============================================================
+   COMPONENTES - VENDAS REGIONAIS
+   Design: Minimalista / Apple-inspired
+   Versão: 4.5
+   ============================================================ */
+
+
+/* ============================================================
+   1. CONFIGURAÇÃO GLOBAL
+   ============================================================ */
+
+html,
+body {
+    background-color: var(--color-bg) !important;
+}
+
+.stApp {
+    font-family: var(--font-family) !important;
+    background-color: var(--color-bg) !important;
+    color: var(--color-text) !important;
+}
+
+[data-testid="stAppViewContainer"] {
+    background-color: var(--color-bg) !important;
+    color: var(--color-text) !important;
+}
+
+[data-testid="stMain"] {
+    background-color: var(--color-bg) !important;
+    color: var(--color-text) !important;
+}
+
+.block-container {
+    font-family: var(--font-family);
+    background-color: transparent !important;
+}
+
+
+/* ============================================================
+   2. TIPOGRAFIA
+   ============================================================ */
+
+h1, h2, h3, h4 {
+    font-family: var(--font-family) !important;
+    color: var(--color-text) !important;
+    letter-spacing: -0.035em !important;
+}
+
+h1 {
+    font-size: var(--font-title) !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+}
+
+h2 {
+    font-size: var(--font-xl) !important;
+    font-weight: 650 !important;
+    line-height: 1.25 !important;
+}
+
+h3 {
+    font-size: var(--font-lg) !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+}
+
+p, label, span {
+    font-family: var(--font-family);
+}
+
+
+/* ============================================================
+   3. BARRA SUPERIOR NATIVA
+   ============================================================ */
+
+header[data-testid="stHeader"] {
+    background-color: var(--color-bg) !important;
+    position: relative;
+}
+
+header[data-testid="stHeader"]::after {
+    content: "Dashboard de Vendas Regionais";
+
+    position: absolute;
+    left: 4.5rem;
+    right: 14rem;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    font-family: var(--font-family);
+    font-size: var(--font-md);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+
+    color: var(--color-text);
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    pointer-events: none;
+    z-index: 10;
+}
+
+
+/* ============================================================
+   4. TÍTULO DA PÁGINA
+   ============================================================ */
+
+.st-key-titulo_pagina {
+    display: none !important;
+}
+
+
+/* ============================================================
+   5. FILTROS - ÁREA PRINCIPAL
+   ============================================================ */
+
+.st-key-filtros_principal {
+    display: block;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+.st-key-layout_grid_filtros {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+.st-key-layout_grid_filtros [data-testid="stWidgetLabel"] {
+    font-size: var(--font-xs) !important;
+    font-weight: 600 !important;
+    color: var(--color-text-muted) !important;
+    margin-bottom: 0.2rem !important;
+}
+
+.st-key-layout_grid_filtros [data-baseweb="select"] {
+    background-color: var(--color-surface) !important;
+    border-radius: var(--radius-md) !important;
+    border-color: var(--color-border) !important;
+    min-height: 2.35rem !important;
+    font-size: var(--font-sm) !important;
+}
+
+.st-key-layout_grid_filtros [data-testid="stDateInput"] input {
+    background-color: var(--color-surface) !important;
+    color: var(--color-text) !important;
+
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-md) !important;
+
+    min-height: 2.35rem !important;
+    height: 2.35rem !important;
+
+    font-size: var(--font-sm) !important;
+    box-shadow: none !important;
+}
+
+.st-key-layout_grid_filtros [data-baseweb="select"]:focus-within,
+.st-key-layout_grid_filtros [data-testid="stDateInput"] input:focus {
+    border-color: var(--color-primary) !important;
+    box-shadow: var(--shadow-focus) !important;
+}
+
+.st-key-layout_grid_filtros [data-testid="stElementContainer"] {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+
+/* ============================================================
+   6. FILTROS - SIDEBAR
+   ============================================================ */
+
+.st-key-filtros_sidebar {
+    display: none !important;
+}
+
+.st-key-filtros_sidebar [data-testid="stWidgetLabel"] {
+    font-size: var(--font-xs) !important;
+    font-weight: 600 !important;
+    color: var(--color-text-muted) !important;
+}
+
+.st-key-filtros_sidebar [data-baseweb="select"] {
+    background-color: var(--color-surface) !important;
+    border-radius: var(--radius-md) !important;
+    border-color: var(--color-border) !important;
+    font-size: var(--font-sm) !important;
+}
+
+.st-key-filtros_sidebar [data-testid="stDateInput"] input {
+    background-color: var(--color-surface) !important;
+    color: var(--color-text) !important;
+
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-md) !important;
+
+    min-height: 2.35rem !important;
+    height: 2.35rem !important;
+
+    font-size: var(--font-sm) !important;
+}
+
+
+/* ============================================================
+   7. CARDS DE INDICADORES
+   ============================================================ */
+
+[data-testid="stMetric"] {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    background-color: var(--color-surface) !important;
+
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-lg) !important;
+
+    padding: var(--space-card) !important;
+
+    box-shadow: var(--shadow-card) !important;
+
+    min-width: 0;
+    min-height: 4.5rem;
+    height: 100%;
+
+    box-sizing: border-box;
+
+    transition:
+        box-shadow 180ms ease,
+        transform 180ms ease;
+}
+
+[data-testid="stMetricLabel"] {
+    font-size: var(--font-xs) !important;
+    font-weight: 550 !important;
+    color: var(--color-text-muted) !important;
+    letter-spacing: 0.01em;
+}
+
+[data-testid="stMetricValue"] {
+    font-size: var(--font-kpi) !important;
+    font-weight: 700 !important;
+
+    color: var(--color-text) !important;
+
+    letter-spacing: -0.045em !important;
+    line-height: 1.15 !important;
+
+    overflow-wrap: anywhere;
+}
+
+[data-testid="stMetricDelta"] {
+    font-size: var(--font-xs) !important;
+    font-weight: 550 !important;
+}
+
+
+/* ============================================================
+   8. GRÁFICOS
+   ============================================================ */
+
+[data-testid="stPlotlyChart"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    background: transparent !important;
+}
+
+[data-testid="stPlotlyChart"] > div {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+img,
+iframe,
+svg,
+canvas {
+    max-width: 100%;
+}
+
+
+/* ============================================================
+   9. TABELAS
+   ============================================================ */
+
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-md) !important;
+    overflow: hidden;
+}
+
+
+/* ============================================================
+   10. BOTÕES
+   ============================================================ */
+
+.stButton > button {
+    border-radius: var(--radius-md) !important;
+    font-family: var(--font-family) !important;
+    font-size: var(--font-sm) !important;
+    font-weight: 600 !important;
+
+    transition: all 180ms ease;
+}
+
+.stButton > button[kind="primary"] {
+    background-color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+    color: #FFFFFF !important;
+}
+
+.stButton > button[kind="primary"]:hover {
+    background-color: var(--color-primary-strong) !important;
+    border-color: var(--color-primary-strong) !important;
+}
+
+
+/* ============================================================
+   11. SIDEBAR
+   ============================================================ */
+
+[data-testid="stSidebar"] {
+    background-color: var(--color-sidebar) !important;
+    border-right: 1px solid var(--color-sidebar-border) !important;
+}
+
+[data-testid="stSidebar"] * {
+    color: var(--color-sidebar-text);
+}
+
+
+/* ============================================================
+   12. TRANSIÇÕES E ACABAMENTO
+   ============================================================ */
+
+[data-testid="stMetric"],
+[data-testid="stPlotlyChart"],
+[data-testid="stDataFrame"] {
+    box-sizing: border-box;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border-color: var(--color-border) !important;
+}
+
+
+/* ============================================================
+   13. RESPONSIVIDADE
+   ============================================================ */
+
+/* TABLET: 641px ATÉ 1024px */
+
+@media screen and (min-width: 641px) and (max-width: 1024px) {
+
+    header[data-testid="stHeader"]::after {
+        left: 4.5rem;
+        right: 16rem;
+        font-size: var(--font-sm);
+    }
+
+    .st-key-filtros_principal {
+        display: none !important;
+    }
+
+    .st-key-filtros_sidebar {
+        display: block !important;
+    }
+}
+
+
+/* MOBILE: ATÉ 640px */
+
+@media screen and (max-width: 640px) {
+
+    header[data-testid="stHeader"]::after {
+        content: none !important;
+        display: none !important;
+    }
+
+    .st-key-titulo_pagina {
+        display: block !important;
+        margin-bottom: var(--space-md);
+    }
+
+    .st-key-titulo_pagina h1 {
+        font-size: var(--font-title) !important;
+    }
+
+    .st-key-filtros_principal {
+        display: none !important;
+    }
+
+    .st-key-filtros_sidebar {
+        display: block !important;
+    }
+
+    [data-testid="stMetric"] {
+        min-height: 4rem;
+    }
+}

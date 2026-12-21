@@ -1,55 +1,115 @@
+
 <header>
-
-  <app-top-bar (badgeSelect)="onBadgeSelect($event)" (sortChange)="onSortChange($event)"
-    (favoritesClick)="openFavorites()" (cartClick)="openCart()">
+  <app-top-bar
+    (menuClick)="toggleSidebar()"
+    (badgeSelect)="onBadgeSelect($event)"
+    (sortChange)="onSortChange($event)"
+    (favoritesClick)="openFavorites()"
+    (cartClick)="openCart()">
   </app-top-bar>
-
 </header>
 
+<!-- FUNDO ESCURECIDO DO MENU MOBILE -->
+@if (sidebarOpen) {
+  <button
+    type="button"
+    aria-label="Fechar menu"
+    (click)="closeSidebar()"
+    class="
+      fixed
+      top-[52px]
+      inset-x-0
+      bottom-0
+      z-40
+      bg-black/70
+      backdrop-blur-[2px]
+      md:hidden
+    ">
+  </button>
+}
+
 <main class="
+  relative
   grid
-  grid-cols-[220px_minmax(0,1fr)]
+  grid-cols-1
+  md:grid-cols-[220px_minmax(0,1fr)]
   h-[calc(100vh-52px)]
 ">
 
-  <app-side-bar [sections]="sidebarSections" [catalogMaxPrice]="catalogMaxPrice"
-    (filterChange)="onSidebarFilter($event)">
-  </app-side-bar>
+  <!-- SIDEBAR -->
+  <div
+    class="
+      fixed
+      left-0
+      top-[52px]
+      bottom-0
+      z-50
+      w-[min(82vw,320px)]
+      bg-black
+      shadow-2xl
+      transition-transform
+      duration-300
+      ease-in-out
 
+      md:relative
+      md:top-auto
+      md:bottom-auto
+      md:left-auto
+      md:z-auto
+      md:w-[220px]
+      md:h-full
+      md:bg-transparent
+      md:shadow-none
+      md:transition-none
+    "
+    [class.translate-x-0]="sidebarOpen"
+    [class.-translate-x-full]="!sidebarOpen">
+
+    <app-side-bar
+      [sections]="sidebarSections"
+      [catalogMaxPrice]="catalogMaxPrice"
+      (filterChange)="onSidebarFilter($event)">
+    </app-side-bar>
+
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL -->
   <div class="
     pt-[3%]
     grid
     grid-rows-[320px_auto]
     gap-8
-
     min-w-0
     h-full
-
     overflow-y-auto
     overflow-x-hidden
-
     [&::-webkit-scrollbar]:w-0
   ">
 
     <app-hero></app-hero>
 
-    <app-products [sidebarFilter]="sidebarFilter" [badgeFilter]="badgeFilter" [sortBy]="sortBy"
-      (sidebarDataChange)="onSidebarDataChange($event)" (catalogMaxPriceChange)="onCatalogMaxPriceChange($event)">
+    <app-products
+      [sidebarFilter]="sidebarFilter"
+      [badgeFilter]="badgeFilter"
+      [sortBy]="sortBy"
+      (sidebarDataChange)="onSidebarDataChange($event)"
+      (catalogMaxPriceChange)="onCatalogMaxPriceChange($event)">
     </app-products>
 
   </div>
 
 </main>
 
+<!-- FAVORITOS -->
 @if (favoritesModalOpen) {
-
-<app-favorites-modal (close)="closeFavorites()">
-</app-favorites-modal>
-
+  <app-favorites-modal
+    (close)="closeFavorites()">
+  </app-favorites-modal>
 }
 
+<!-- CARRINHO -->
 @if (cartModalOpen) {
-
-<app-cart-modal (close)="closeCart()"></app-cart-modal>
-
+  <app-cart-modal
+    (close)="closeCart()">
+  </app-cart-modal>
 }

@@ -1,3 +1,4 @@
+
 import {
   Component,
   Output,
@@ -31,6 +32,10 @@ export class TopBarComponent {
   @Output()
   cartClick = new EventEmitter<void>();
 
+  // EVENTO DO MENU MOBILE
+  @Output()
+  menuClick = new EventEmitter<void>();
+
   activeBadge = '';
 
   constructor(
@@ -48,7 +53,6 @@ export class TopBarComponent {
 
   selectBadge(badge: string): void {
 
-    // DESSELECIONAR
     if (this.activeBadge === badge) {
 
       this.activeBadge = '';
@@ -61,6 +65,7 @@ export class TopBarComponent {
     this.activeBadge = badge;
 
     this.badgeSelect.emit(badge);
+
   }
 
   onSort(event: Event): void {
@@ -69,6 +74,7 @@ export class TopBarComponent {
       (event.target as HTMLSelectElement).value;
 
     this.sortChange.emit(value);
+
   }
 
   openCart(): void {
@@ -80,6 +86,12 @@ export class TopBarComponent {
   openFavorites(): void {
 
     this.favoritesClick.emit();
+
+  }
+
+  openMenu(): void {
+
+    this.menuClick.emit();
 
   }
 

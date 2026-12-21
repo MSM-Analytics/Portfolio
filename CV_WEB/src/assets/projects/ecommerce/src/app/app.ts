@@ -1,3 +1,4 @@
+
 import { Component } from '@angular/core';
 
 import { SideBarComponent } from './components/side-bar/side-bar.component';
@@ -6,7 +7,6 @@ import { TopBarComponent } from './components/top_bar/top_bar.component';
 import { ProductsComponent } from './components/products/products.component';
 import { FavoritesModalComponent } from './components/favorites/favorites.modal';
 import { CartModalComponent } from './components/cart-modal/cart.modal';
-
 
 import {
   SidebarGender
@@ -31,12 +31,9 @@ import {
 })
 export class App {
 
-  constructor() {
+  constructor() { }
 
-  }
-
-  sidebarSections:
-    SidebarGender[] = [];
+  sidebarSections: SidebarGender[] = [];
 
   sidebarFilter: any = {};
 
@@ -50,12 +47,22 @@ export class App {
 
   catalogMaxPrice = 0;
 
+  // CONTROLE DA SIDEBAR MOBILE
+  sidebarOpen = false;
+
+  toggleSidebar(): void {
+    this.sidebarOpen = !this.sidebarOpen;
+  }
+
+  closeSidebar(): void {
+    this.sidebarOpen = false;
+  }
+
   onSidebarDataChange(
     sections: SidebarGender[]
   ): void {
 
-    this.sidebarSections =
-      sections;
+    this.sidebarSections = sections;
 
   }
 
@@ -63,8 +70,7 @@ export class App {
     maxPrice: number
   ): void {
 
-    this.catalogMaxPrice =
-      maxPrice;
+    this.catalogMaxPrice = maxPrice;
 
   }
 
@@ -72,8 +78,7 @@ export class App {
     filter: any
   ): void {
 
-    this.sidebarFilter =
-      filter;
+    this.sidebarFilter = filter;
 
   }
 
@@ -81,8 +86,7 @@ export class App {
     badge: string
   ): void {
 
-    this.badgeFilter =
-      badge;
+    this.badgeFilter = badge;
 
   }
 
@@ -90,8 +94,7 @@ export class App {
     sort: string
   ): void {
 
-    this.sortBy =
-      sort;
+    this.sortBy = sort;
 
   }
 
@@ -104,15 +107,11 @@ export class App {
   }
 
   openCart(): void {
-
     this.cartModalOpen = true;
-
   }
 
   closeCart(): void {
-
     this.cartModalOpen = false;
-
   }
 
 }
