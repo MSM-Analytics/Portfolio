@@ -1,4 +1,3 @@
-
 <header>
   <app-top-bar
     (menuClick)="toggleSidebar()"
@@ -61,6 +60,7 @@
       md:bg-transparent
       md:shadow-none
       md:transition-none
+      md:translate-x-0
     "
     [class.translate-x-0]="sidebarOpen"
     [class.-translate-x-full]="!sidebarOpen">
