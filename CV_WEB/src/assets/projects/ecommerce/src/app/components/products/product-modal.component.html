@@ -5,43 +5,6 @@
   p-2 md:p-6
 ">
 
-  <!-- FECHAR -->
-      <div class="
-        absolute
-        top-2 right-2
-        z-20
-        md:relative
-        md:top-auto md:right-auto
-        md:col-start-4
-        flex justify-center
-        p-1 md:p-4
-      ">
-
-        <button (click)="onClose()" class="
-          group
-          w-10 h-10
-          rounded-full
-          flex items-center justify-center
-          text-red-600
-          transition-all duration-300
-          hover:bg-red-700/30
-          hover:rotate-90
-          active:scale-90
-          cursor-pointer
-        " aria-label="Fechar">
-
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-            stroke-linecap="round" class="transition-transform duration-300">
-
-            <path d="M18 6L6 18" />
-            <path d="M6 6l12 12" />
-
-          </svg>
-
-        </button>
-
-      </div>
-
   <!-- BACKDROP -->
   <div (click)="onClose()" class="absolute inset-0">
   </div>
@@ -114,6 +77,43 @@
           object-contain
           p-5 md:p-6
         ">
+
+    </div>
+
+    <!-- FECHAR -->
+    <div class="
+        absolute
+        top-2 right-2
+        z-20
+        md:relative
+        md:top-auto md:right-auto
+        md:col-start-4
+        flex justify-center
+        p-1 md:p-4
+      ">
+
+      <button (click)="onClose()" class="
+          group
+          w-10 h-10
+          rounded-full
+          flex items-center justify-center
+          text-red-600
+          transition-all duration-300
+          hover:bg-red-700/30
+          hover:rotate-90
+          active:scale-90
+          cursor-pointer
+        " aria-label="Fechar">
+
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" class="transition-transform duration-300">
+
+          <path d="M18 6L6 18" />
+          <path d="M6 6l12 12" />
+
+        </svg>
+
+      </button>
 
     </div>
 
