@@ -1,3 +1,4 @@
+
 <section class="
   grid
   grid-cols-1
@@ -26,8 +27,9 @@
 
   <app-product-modal
     [product]="selectedCard"
+    [variants]="getVariants()"
     (close)="closeModal()"
-    [variants]="getVariants()">
+    (buyRequest)="onBuyRequest()">
   </app-product-modal>
 
 }

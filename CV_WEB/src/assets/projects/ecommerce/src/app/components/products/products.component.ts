@@ -1,3 +1,4 @@
+
 import {
   Component,
   Input,
@@ -44,6 +45,9 @@ export class ProductsComponent implements OnChanges, OnInit {
   @Output() catalogMaxPriceChange =
     new EventEmitter<number>();
 
+  @Output() buyRequest =
+    new EventEmitter<void>();
+
   private catalogService = inject(CatalogService);
 
   cards: ProductMetadata[] = [];
@@ -61,6 +65,11 @@ export class ProductsComponent implements OnChanges, OnInit {
 
   closeModal(): void {
     this.selectedCard = null;
+  }
+
+  onBuyRequest(): void {
+    this.closeModal();
+    this.buyRequest.emit();
   }
 
   getVariants(): ProductMetadata[] {

@@ -263,13 +263,14 @@
           </div>
 
           <!-- AÇÕES -->
-          <div class="flex gap-2 shrink-0">
+          <div class="flex items-center gap-2 shrink-0">
 
-            <!-- CARRINHO -->
+            <!-- ADICIONAR AO CARRINHO -->
             <button
               type="button"
               (click)="addToCart()"
               aria-label="Adicionar ao carrinho"
+              title="Adicionar ao carrinho"
               class="
                 w-11 h-11
                 border border-white
@@ -301,11 +302,33 @@
 
             </button>
 
+            <!-- COMPRAR -->
+            <button
+              type="button"
+              (click)="buyNow()"
+              class="
+                h-11
+                px-4
+                bg-white
+                text-black
+                text-xs
+                font-semibold
+                uppercase
+                tracking-wider
+                transition-all duration-300
+                cursor-pointer
+                active:scale-95
+                hover:bg-neutral-300
+              ">
+              Comprar
+            </button>
+
             <!-- FAVORITO -->
             <button
               type="button"
               (click)="toggleFavorite()"
               aria-label="Favoritar"
+              title="Favoritar"
               class="
                 group
                 w-11 h-11

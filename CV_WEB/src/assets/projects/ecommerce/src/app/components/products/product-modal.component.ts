@@ -1,3 +1,4 @@
+
 import {
   Component,
   Input,
@@ -31,6 +32,7 @@ export class ProductModalComponent implements OnChanges {
   @Input() variants: ProductMetadata[] = [];
 
   @Output() close = new EventEmitter<void>();
+  @Output() buyRequest = new EventEmitter<void>();
 
   selectedCard: ProductMetadata | null = null;
 
@@ -78,6 +80,18 @@ export class ProductModalComponent implements OnChanges {
       this.selectedCard,
       this.selectedSize
     );
+
+  }
+
+  buyNow(): void {
+
+    if (!this.selectedCard) {
+      return;
+    }
+
+    this.addToCart();
+
+    this.buyRequest.emit();
 
   }
 
