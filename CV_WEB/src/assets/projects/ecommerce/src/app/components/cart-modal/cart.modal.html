@@ -1,72 +1,58 @@
+
 <div class="
   fixed
   inset-0
   z-[999]
-
   bg-black/80
   backdrop-blur-sm
-
   flex
   items-center
   justify-center
-
-  p-6
+  p-2
+  md:p-6
 ">
 
   <!-- BACKDROP -->
   <div
     (click)="onClose()"
-    class="
-      absolute
-      inset-0
-    "
-  >
+    class="absolute inset-0">
   </div>
-
 
   <!-- MODAL -->
   <div class="
     relative
     z-10
-
-    w-[70vw]
+    w-full
+    md:w-[70vw]
     max-w-5xl
-
-    max-h-[85vh]
-
+    max-h-[94dvh]
+    flex
+    flex-col
     overflow-hidden
-
     bg-neutral-950
-
     border
     border-white/10
-
     shadow-2xl
   ">
 
-
     <!-- HEADER -->
     <div class="
+      shrink-0
       flex
       items-center
       justify-between
-
-      px-6
-      py-5
-
+      px-4
+      py-4
+      md:px-6
+      md:py-5
       border-b
       border-white/10
     ">
 
-      <div class="
-        flex
-        items-center
-        gap-3
-      ">
+      <div class="flex items-center gap-3">
 
         <h2 class="
           m-0
-
           text-white
           text-sm
           tracking-[0.2em]
@@ -91,31 +77,25 @@
 
       </div>
 
-
       <!-- CLOSE -->
       <button
         type="button"
         (click)="onClose()"
+        aria-label="Fechar carrinho"
         class="
-          w-8
-          h-8
-
+          w-9
+          h-9
+          shrink-0
           flex
           items-center
           justify-center
-
           bg-transparent
-
           border
           border-white/10
-
           text-neutral-500
-
           cursor-pointer
-
           transition-colors
           duration-200
-
           hover:text-white
           hover:border-white/30
         "
@@ -128,15 +108,14 @@
 
     <!-- CONTENT -->
     <div class="
-      p-6
-
+      flex-1
+      min-h-0
+      p-3
+      md:p-6
       overflow-y-auto
-
-      max-h-[calc(85vh-160px)]
     ">
 
-
-      <!-- CARRINHO VAZIO -->
+      <!-- EMPTY CART -->
       @if (items.length === 0) {
 
         <div class="
@@ -144,13 +123,10 @@
           flex-col
           items-center
           justify-center
-
           min-h-[300px]
-
           text-center
         ">
 
-          <!-- CART ICON -->
           <svg
             width="32"
             height="32"
@@ -170,12 +146,9 @@
             />
           </svg>
 
-
           <p class="
             m-0
-
             text-neutral-500
-
             text-[11px]
             tracking-[0.15em]
             uppercase
@@ -187,306 +160,364 @@
 
       }
 
-
       <!-- ITEMS -->
       @else {
 
         <div class="
           flex
           flex-col
-          gap-3
+          gap-4
         ">
 
-          @for (item of items; track item.product.slug + '-' + item.size) {
+          <!-- SELECT ALL -->
+          <div class="
+            flex
+            items-center
+            justify-between
+            pb-3
+            border-b
+            border-white/10
+          ">
 
-            <div class="
+            <label class="
               flex
               items-center
-              gap-4
-
-              p-3
-
-              border
-              border-white/10
-
-              bg-white/[0.02]
+              gap-3
+              cursor-pointer
+              select-none
             ">
 
-
-              <!-- IMAGE -->
-              <div class="
-                w-24
-                h-24
-
-                shrink-0
-
-                bg-white
-
-                overflow-hidden
-              ">
-
-                <img
-                  [src]="item.product.images[0]"
-                  [alt]="item.product.title"
-
-                  class="
-                    w-full
-                    h-full
-
-                    object-contain
-
-                    p-2
-                  "
-                >
-
-              </div>
-
-
-              <!-- INFO -->
-              <div class="
-                flex-1
-                min-w-0
-              ">
-
-                <!-- BRAND -->
-                <p class="
-                  m-0
-                  mb-1
-
-                  text-[9px]
-                  tracking-[0.18em]
-                  uppercase
-
-                  text-neutral-500
-                ">
-                  {{ item.product.brand }}
-                </p>
-
-
-                <!-- TITLE -->
-                <h3 class="
-                  m-0
-
-                  text-xs
-                  tracking-[0.05em]
-                  uppercase
-
-                  text-white
-
-                  leading-relaxed
-                ">
-                  {{ item.product.title }}
-                </h3>
-
-
-                <!-- SIZE -->
-                @if (item.size !== null && item.size !== undefined) {
-
-                  <p class="
-                    mt-2
-                    mb-0
-
-                    text-[9px]
-                    tracking-[0.12em]
-                    uppercase
-
-                    text-neutral-500
-                  ">
-                    Tamanho:
-                    <span class="text-neutral-300">
-                      {{ item.size }}
-                    </span>
-                  </p>
-
-                }
-
-
-                <!-- PRICE -->
-                <p class="
-                  mt-2
-                  mb-0
-
-                  text-sm
-
-                  text-neutral-200
-                ">
-                  {{ formatPrice(item.product.price) }}
-                </p>
-
-              </div>
-
-
-              <!-- QUANTITY -->
-              <div class="
-                flex
-                items-center
-
-                border
-                border-white/10
-              ">
-
-                <button
-                  type="button"
-                  (click)="decrease(item)"
-
-                  class="
-                    w-8
-                    h-8
-
-                    flex
-                    items-center
-                    justify-center
-
-                    bg-transparent
-
-                    border-0
-
-                    text-neutral-500
-
-                    cursor-pointer
-
-                    transition-colors
-                    duration-200
-
-                    hover:bg-white
-                    hover:text-black
-                  "
-                >
-                  −
-                </button>
-
-
-                <span class="
-                  w-8
-                  h-8
-
-                  flex
-                  items-center
-                  justify-center
-
-                  text-[10px]
-
-                  text-white
-                ">
-                  {{ item.quantity }}
-                </span>
-
-
-                <button
-                  type="button"
-                  (click)="increase(item)"
-
-                  class="
-                    w-8
-                    h-8
-
-                    flex
-                    items-center
-                    justify-center
-
-                    bg-transparent
-
-                    border-0
-
-                    text-neutral-500
-
-                    cursor-pointer
-
-                    transition-colors
-                    duration-200
-
-                    hover:bg-white
-                    hover:text-black
-                  "
-                >
-                  +
-                </button>
-
-              </div>
-
-
-              <!-- ITEM TOTAL -->
-              <div class="
-                w-24
-
-                text-right
-              ">
-
-                <p class="
-                  m-0
-
-                  text-sm
-
-                  text-white
-                ">
-                  {{ formatPrice(getItemTotal(item)) }}
-                </p>
-
-              </div>
-
-
-              <!-- REMOVE -->
-              <button
-                type="button"
-                (click)="remove(item)"
-                title="Remover do carrinho"
-
+              <input
+                type="checkbox"
+                [checked]="allSelected"
+                (change)="selectAll()"
                 class="
-                  w-9
-                  h-9
-
-                  shrink-0
-
-                  flex
-                  items-center
-                  justify-center
-
-                  bg-transparent
-
-                  border
-                  border-white/10
-
-                  text-neutral-500
-
+                  w-4
+                  h-4
+                  accent-white
                   cursor-pointer
-
-                  transition-all
-                  duration-200
-
-                  hover:bg-red-500
-                  hover:text-white
-                  hover:border-red-500
                 "
               >
 
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
+              <span class="
+                text-[10px]
+                tracking-[0.12em]
+                uppercase
+                text-neutral-300
+              ">
+                Selecionar todos
+              </span>
 
-                  <path d="M3 6h18" />
+            </label>
 
-                  <path d="M8 6V4h8v2" />
+            <span class="
+              text-[9px]
+              tracking-[0.1em]
+              uppercase
+              text-neutral-500
+            ">
+              {{ selectedCount }} selecionado(s)
+            </span>
 
-                  <path d="M19 6l-1 14H6L5 6" />
+          </div>
 
-                  <path d="M10 11v5" />
 
-                  <path d="M14 11v5" />
+          <!-- PRODUCT LIST -->
+          <div class="
+            flex
+            flex-col
+            gap-3
+          ">
 
-                </svg>
+            @for (item of items; track item.product.slug + '-' + item.size) {
 
-              </button>
+              <div class="
+                flex
+                flex-col
+                gap-3
+                p-3
+                border
+                border-white/10
+                bg-white/[0.02]
+                transition-colors
+                duration-200
+              "
+              [class.border-white/40]="item.selected"
+              >
 
-            </div>
+                <!-- PRODUCT INFORMATION -->
+                <div class="
+                  flex
+                  items-center
+                  gap-3
+                  min-w-0
+                ">
 
-          }
+                  <!-- SELECTION -->
+                  <input
+                    type="checkbox"
+                    [checked]="item.selected"
+                    (change)="toggleSelection(item)"
+                    [attr.aria-label]="'Selecionar ' + item.product.title"
+                    class="
+                      w-4
+                      h-4
+                      shrink-0
+                      accent-white
+                      cursor-pointer
+                    "
+                  >
+
+                  <!-- IMAGE -->
+                  <div class="
+                    w-20
+                    h-20
+                    md:w-24
+                    md:h-24
+                    shrink-0
+                    bg-white
+                    overflow-hidden
+                  ">
+
+                    <img
+                      [src]="item.product.images[0]"
+                      [alt]="item.product.title"
+                      class="
+                        w-full
+                        h-full
+                        object-contain
+                        p-2
+                      "
+                    >
+
+                  </div>
+
+                  <!-- INFO -->
+                  <div class="
+                    flex-1
+                    min-w-0
+                  ">
+
+                    <!-- BRAND -->
+                    <p class="
+                      m-0
+                      mb-1
+                      text-[9px]
+                      tracking-[0.18em]
+                      uppercase
+                      text-neutral-500
+                    ">
+                      {{ item.product.brand }}
+                    </p>
+
+                    <!-- TITLE -->
+                    <h3 class="
+                      m-0
+                      text-[11px]
+                      md:text-xs
+                      tracking-[0.05em]
+                      uppercase
+                      text-white
+                      leading-relaxed
+                      break-words
+                    ">
+                      {{ item.product.title }}
+                    </h3>
+
+                    <!-- SIZE -->
+                    @if (item.size !== null && item.size !== undefined) {
+
+                      <p class="
+                        mt-2
+                        mb-0
+                        text-[9px]
+                        tracking-[0.12em]
+                        uppercase
+                        text-neutral-500
+                      ">
+                        Tamanho:
+                        <span class="text-neutral-300">
+                          {{ item.size }}
+                        </span>
+                      </p>
+
+                    }
+
+                    <!-- UNIT PRICE -->
+                    <p class="
+                      mt-2
+                      mb-0
+                      text-sm
+                      text-neutral-200
+                    ">
+                      {{ formatPrice(item.product.price) }}
+                    </p>
+
+                  </div>
+
+                </div>
+
+
+                <!-- PRODUCT CONTROLS -->
+                <div class="
+                  flex
+                  items-center
+                  justify-between
+                  gap-3
+                  pt-3
+                  border-t
+                  border-white/10
+                ">
+
+                  <!-- QUANTITY -->
+                  <div class="
+                    flex
+                    items-center
+                    border
+                    border-white/10
+                  ">
+
+                    <button
+                      type="button"
+                      (click)="decrease(item)"
+                      aria-label="Diminuir quantidade"
+                      class="
+                        w-9
+                        h-9
+                        flex
+                        items-center
+                        justify-center
+                        bg-transparent
+                        border-0
+                        text-neutral-400
+                        cursor-pointer
+                        transition-colors
+                        duration-200
+                        hover:bg-white
+                        hover:text-black
+                      "
+                    >
+                      −
+                    </button>
+
+                    <span class="
+                      w-9
+                      h-9
+                      flex
+                      items-center
+                      justify-center
+                      text-[11px]
+                      text-white
+                    ">
+                      {{ item.quantity }}
+                    </span>
+
+                    <button
+                      type="button"
+                      (click)="increase(item)"
+                      aria-label="Aumentar quantidade"
+                      class="
+                        w-9
+                        h-9
+                        flex
+                        items-center
+                        justify-center
+                        bg-transparent
+                        border-0
+                        text-neutral-400
+                        cursor-pointer
+                        transition-colors
+                        duration-200
+                        hover:bg-white
+                        hover:text-black
+                      "
+                    >
+                      +
+                    </button>
+
+                  </div>
+
+
+                  <!-- ITEM TOTAL -->
+                  <div class="flex-1 text-right min-w-0">
+
+                    <p class="
+                      m-0
+                      text-[9px]
+                      tracking-[0.1em]
+                      uppercase
+                      text-neutral-500
+                    ">
+                      Subtotal
+                    </p>
+
+                    <p class="
+                      m-0
+                      mt-1
+                      text-sm
+                      text-white
+                      font-medium
+                    ">
+                      {{ formatPrice(getItemTotal(item)) }}
+                    </p>
+
+                  </div>
+
+
+                  <!-- REMOVE -->
+                  <button
+                    type="button"
+                    (click)="remove(item)"
+                    title="Remover do carrinho"
+                    aria-label="Remover produto"
+                    class="
+                      w-9
+                      h-9
+                      shrink-0
+                      flex
+                      items-center
+                      justify-center
+                      bg-transparent
+                      border
+                      border-white/10
+                      text-neutral-500
+                      cursor-pointer
+                      transition-all
+                      duration-200
+                      hover:bg-red-500
+                      hover:text-white
+                      hover:border-red-500
+                    "
+                  >
+
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+
+                      <path d="M3 6h18" />
+                      <path d="M8 6V4h8v2" />
+                      <path d="M19 6l-1 14H6L5 6" />
+                      <path d="M10 11v5" />
+                      <path d="M14 11v5" />
+
+                    </svg>
+
+                  </button>
+
+                </div>
+
+              </div>
+
+            }
+
+          </div>
 
         </div>
 
@@ -499,35 +530,50 @@
     @if (items.length > 0) {
 
       <div class="
-        px-6
-        py-5
-
+        shrink-0
+        px-4
+        py-4
+        md:px-6
+        md:py-5
         border-t
         border-white/10
+        bg-neutral-950
       ">
 
+        <!-- SUMMARY -->
         <div class="
           flex
           items-center
           justify-between
+          gap-3
         ">
 
+          <div class="flex flex-col gap-1">
+
+            <span class="
+              text-[9px]
+              tracking-[0.18em]
+              uppercase
+              text-neutral-500
+            ">
+              Total da compra
+            </span>
+
+            <span class="
+              text-[9px]
+              text-neutral-500
+            ">
+              {{ selectedCount }} unidade(s) selecionada(s)
+            </span>
+
+          </div>
+
           <span class="
-            text-[9px]
-            tracking-[0.18em]
-            uppercase
-
-            text-neutral-500
-          ">
-            Total
-          </span>
-
-
-          <span class="
-            text-2xl
+            text-xl
+            md:text-2xl
             font-light
-
             text-white
+            whitespace-nowrap
           ">
             {{ formatPrice(getTotal()) }}
           </span>
@@ -539,31 +585,27 @@
         <button
           type="button"
           (click)="checkout()"
-
+          [disabled]="selectedCount === 0"
           class="
             w-full
-
             mt-4
             py-3
-
             border
             border-white
-
             bg-white
-
             text-black
-
             text-[10px]
             tracking-[0.15em]
             uppercase
-
             cursor-pointer
-
             transition-all
             duration-200
-
             hover:bg-transparent
             hover:text-white
+            disabled:opacity-30
+            disabled:cursor-not-allowed
+            disabled:hover:bg-white
+            disabled:hover:text-black
           "
         >
           Finalizar compra

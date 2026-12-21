@@ -1,3 +1,4 @@
+
 import { Injectable, signal, computed } from '@angular/core';
 
 import { ProductMetadata } from '../data/product-metadata';
@@ -25,6 +26,8 @@ export class CartService {
 
     }
 
+    // ADICIONAR AO CARRINHO
+    // Não altera a seleção dos demais produtos.
     add(
         product: ProductMetadata,
         size: string | number | null = null
@@ -49,7 +52,8 @@ export class CartService {
             items.push({
                 product,
                 size,
-                quantity: 1
+                quantity: 1,
+                selected: false
             });
 
         }
@@ -58,6 +62,97 @@ export class CartService {
 
     }
 
+    // COMPRAR AGORA
+    // Adiciona o produto e seleciona somente ele.
+    buy(
+        product: ProductMetadata,
+        size: string | number | null = null
+    ): void {
+
+        const items = this.cart().map(item => ({
+            ...item,
+            selected: false
+        }));
+
+        const index = items.findIndex(item =>
+            item.product.slug === product.slug &&
+            item.size === size
+        );
+
+        if (index >= 0) {
+
+            items[index] = {
+                ...items[index],
+                quantity: items[index].quantity + 1,
+                selected: true
+            };
+
+        } else {
+
+            items.push({
+                product,
+                size,
+                quantity: 1,
+                selected: true
+            });
+
+        }
+
+        this.cart.set(items);
+
+    }
+
+    // SELECIONAR OU DESMARCAR UM ITEM
+    setSelected(
+        product: ProductMetadata,
+        size: string | number | null,
+        selected: boolean
+    ): void {
+
+        const items = this.cart().map(item => {
+
+            if (
+                item.product.slug === product.slug &&
+                item.size === size
+            ) {
+
+                return {
+                    ...item,
+                    selected
+                };
+
+            }
+
+            return item;
+
+        });
+
+        this.cart.set(items);
+
+    }
+
+    // SELECIONAR OU DESMARCAR TODOS
+    selectAll(selected: boolean): void {
+
+        this.cart.set(
+            this.cart().map(item => ({
+                ...item,
+                selected
+            }))
+        );
+
+    }
+
+    // RETORNAR SOMENTE OS ITENS SELECIONADOS
+    getSelectedItems(): CartItem[] {
+
+        return this.cart().filter(
+            item => item.selected
+        );
+
+    }
+
+    // REMOVER ITEM
     remove(
         product: ProductMetadata,
         size: string | number | null = null
@@ -74,6 +169,7 @@ export class CartService {
 
     }
 
+    // DIMINUIR QUANTIDADE
     decrease(
         product: ProductMetadata,
         size: string | number | null = null
@@ -107,12 +203,14 @@ export class CartService {
 
     }
 
+    // LIMPAR CARRINHO
     clear(): void {
 
         this.cart.set([]);
 
     }
 
+    // CONTADOR DE ITENS
     readonly count = computed(() =>
         this.cart().reduce(
             (total, item) => total + item.quantity,

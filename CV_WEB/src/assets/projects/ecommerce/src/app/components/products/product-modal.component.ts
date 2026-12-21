@@ -89,7 +89,10 @@ export class ProductModalComponent implements OnChanges {
       return;
     }
 
-    this.addToCart();
+    this.cartService.buy(
+      this.selectedCard,
+      this.selectedSize
+    );
 
     this.buyRequest.emit();
 
@@ -111,9 +114,11 @@ export class ProductModalComponent implements OnChanges {
   }
 
   selectVariant(variant: ProductMetadata) {
+
     this.selectedCard = variant;
     this.currentIndex = 0;
     this.selectedSize = variant.sizes?.[0] ?? null;
+
   }
 
   onClose(): void {
@@ -168,5 +173,7 @@ export class ProductModalComponent implements OnChanges {
       product.subcategory,
       product.title
     );
+
   }
+
 }
